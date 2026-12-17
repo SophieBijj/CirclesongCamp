@@ -9,5 +9,5 @@
 
 [[redirects]]
   from = "/lieu.html"
-  to = "/#infos"
+  to = "/info.html"
   status = 301
