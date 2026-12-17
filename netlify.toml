@@ -6,3 +6,8 @@
   to = "https://circlesongcamp.com/:splat"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/lieu.html"
+  to = "/#infos"
+  status = 301
