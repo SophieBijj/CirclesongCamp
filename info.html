@@ -939,16 +939,17 @@
     .navbar-brand em { color: #9a4fa6; }
       .navbar-cta, .navbar-links a.cta { background: #f2d26b; color: #2b3a2e; border: 1px solid #e3bd45; font-weight: 500; }
     .navbar-cta:hover, .navbar-links a.cta:hover { background: #e9c24c; color: #2b3a2e; border-color: #d9b03a; }
-      .price-table { margin: 1.2rem 0 1.4rem; border: 1px solid var(--divider); border-radius: 3px; overflow: hidden; max-width: 680px; }
-    .pr { display: grid; grid-template-columns: 2.2fr 0.8fr 1fr 1fr; gap: 0.8rem; align-items: center; padding: 0.85rem 1.2rem; border-bottom: 1px solid var(--divider); background: rgba(255,255,255,0.4); }
-    .pr:last-child { border-bottom: none; }
-    .pr.head { background: rgba(242,210,107,0.35); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cream-dim); }
-    .pr.head small { display: block; font-size: 0.6rem; letter-spacing: 0.06em; text-transform: none; opacity: 0.8; }
-    .pr-name { font-family: 'Abril Fatface', serif; font-synthesis: none; font-size: 1.02rem; color: var(--cream); }
-    .pr-places { font-size: 0.85rem; color: var(--cream-dim); }
-    .pr-eb { font-family: 'Abril Fatface', serif; font-synthesis: none; font-size: 1.15rem; color: #9a4fa6; }
-    .pr-reg { font-family: 'Abril Fatface', serif; font-synthesis: none; font-size: 1.05rem; color: var(--cream-dim); }
-    @media (max-width: 560px) { .pr { grid-template-columns: 1.6fr 0.6fr 0.9fr 0.9fr; gap: 0.4rem; padding: 0.75rem 0.8rem; } .pr-name { font-size: 0.9rem; } }
+        .cost-table { margin-top: 1.4rem; max-width: 680px; background: rgba(255,255,255,0.4); }
+    .cost-row.header { background: rgba(242,210,107,0.45); color: #5c4a0c; }
+    .cost-table.regular .cost-row.header { background: var(--sage-dim); color: var(--cream-dim); }
+    .cost-table.regular .cost-price { color: var(--cream-dim); }
+    .cost-price { color: #9a4fa6; font-weight: 400; }
+    .cost-table + p, .cost-table.regular { margin-bottom: 1.4rem; }
+    @media (max-width: 640px) {
+      .cost-row:not(.header) { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "tier price" "desc price"; gap: 0.1rem 1rem; padding: 0.9rem 1.2rem; }
+      .cost-row .cost-tier { grid-area: tier; } .cost-row .cost-desc { grid-area: desc; text-align: left; } .cost-row .cost-price { grid-area: price; }
+      .cost-row.header { padding: 0.8rem 1.2rem; flex-wrap: wrap; gap: 0.2rem 1rem; }
+    }
   </style>
 </head>
 <body class="fr">
@@ -1024,12 +1025,19 @@
     <div style="margin-top:2rem;">
       <h3 class="infos-h3"><span lang-inline="fr">Tarifs</span><span lang-inline="en">Pricing</span></h3>
       <p lang-content="fr">Prix par personne pour la semaine, selon l'hébergement. Tarif early bird jusqu'au 31 mars 2027, tarif régulier à partir du 1er avril. S'engager tôt nous aide beaucoup à organiser la semaine. Les recettes servent à rémunérer les facilitateur·ices, à couvrir la location du lieu et l'organisation.</p>
-      <div class="price-table">
-        <div class="pr head"><span>Hébergement</span><span>Places</span><span>Early bird<small>jusqu'au 31 mars</small></span><span>Régulier<small>dès le 1er avril</small></span></div>
-        <div class="pr"><span class="pr-name">Camping (tente ou véhicule)</span><span class="pr-places">14</span><span class="pr-eb">250 €</span><span class="pr-reg">290 €</span></div>
-        <div class="pr"><span class="pr-name">Dortoir 5 personnes</span><span class="pr-places">5</span><span class="pr-eb">320 €</span><span class="pr-reg">350 €</span></div>
-        <div class="pr"><span class="pr-name">Dortoir 3 personnes</span><span class="pr-places">3</span><span class="pr-eb">340 €</span><span class="pr-reg">370 €</span></div>
-        <div class="pr"><span class="pr-name">Chambre solo</span><span class="pr-places">4</span><span class="pr-eb">450 €</span><span class="pr-reg">480 €</span></div>
+      <div class="cost-table">
+        <div class="cost-row header"><span>Early bird</span><span>jusqu'au 31 mars 2027</span></div>
+        <div class="cost-row"><span class="cost-tier">Camping</span><span class="cost-desc">Tente ou véhicule · 14 places</span><span class="cost-price">250 €</span></div>
+        <div class="cost-row"><span class="cost-tier">Dortoir 5 personnes</span><span class="cost-desc">5 places</span><span class="cost-price">320 €</span></div>
+        <div class="cost-row"><span class="cost-tier">Dortoir 3 personnes</span><span class="cost-desc">3 places</span><span class="cost-price">340 €</span></div>
+        <div class="cost-row"><span class="cost-tier">Chambre solo</span><span class="cost-desc">4 places</span><span class="cost-price">450 €</span></div>
+      </div>
+      <div class="cost-table regular">
+        <div class="cost-row header"><span>Tarif régulier</span><span>à partir du 1er avril 2027</span></div>
+        <div class="cost-row"><span class="cost-tier">Camping</span><span class="cost-desc">Tente ou véhicule · 14 places</span><span class="cost-price">290 €</span></div>
+        <div class="cost-row"><span class="cost-tier">Dortoir 5 personnes</span><span class="cost-desc">5 places</span><span class="cost-price">350 €</span></div>
+        <div class="cost-row"><span class="cost-tier">Dortoir 3 personnes</span><span class="cost-desc">3 places</span><span class="cost-price">370 €</span></div>
+        <div class="cost-row"><span class="cost-tier">Chambre solo</span><span class="cost-desc">4 places</span><span class="cost-price">480 €</span></div>
       </div>
       <p lang-content="en">Prices will be announced when registration opens, with an early-bird rate. The costs of this event go to paying facilitators, the venue and the organizers.</p>
       <p><span lang-inline="en">If the financial side is an issue, get in touch so we can find an arrangement.</span><span lang-inline="fr">Si l'aspect financier vous pose problème, entrez en contact avec nous pour qu'on cherche un arrangement !</span></p>
