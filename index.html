@@ -890,9 +890,15 @@
   
     /* ── CAMP CIRCLESONG THEME OVERRIDES ── */
     body { font-weight: 400; }
-    .hero { background-color: #6a9452; background-image: radial-gradient(ellipse 70% 60% at 50% 110%, #f2d26b 0%, rgba(242,210,107,0) 70%), linear-gradient(180deg, #5f8a48 0%, #79a160 100%); }
+    .hero { background-color: #6b5a48; background-image: linear-gradient(180deg, rgba(28,24,20,0.5) 0%, rgba(28,24,20,0.3) 45%, rgba(28,24,20,0.55) 100%), url('cercle.jpg'); background-size: cover; background-position: center 35%; }
+    .hero::before { background: none; }
+    .hero::after { box-shadow: 0 0 0 1px rgba(247,244,239,0.3), 0 0 0 70px rgba(247,244,239,0.04), 0 0 0 71px rgba(247,244,239,0.15), 0 0 0 150px rgba(247,244,239,0.02), 0 0 0 151px rgba(247,244,239,0.1); }
+    .hero h1, .hero-tagline, .hero-label { text-shadow: 0 1px 18px rgba(20,16,12,0.5); }
+    .hero::after { display: none; }
+    .hero-credit { position: absolute; right: 1rem; bottom: 0.7rem; font-size: 0.62rem; letter-spacing: 0.08em; color: rgba(247,244,239,0.75); z-index: 1; }
     .hero::after { width: 520px; height: 520px; box-shadow: 0 0 0 1px rgba(247,244,239,0.35), 0 0 0 70px rgba(247,244,239,0.07), 0 0 0 71px rgba(247,244,239,0.22), 0 0 0 150px rgba(247,244,239,0.05), 0 0 0 151px rgba(247,244,239,0.16), 0 0 0 240px rgba(247,244,239,0.03); }
-    .hero h1 em, .hero-date { color: #f7dd84; }
+    .hero h1 em { color: #f1c2f0; }
+    .hero-date { color: #f7dd84; }
     .hero-date { border-color: rgba(247,221,132,0.75); }
     footer, .footer-social a { color: var(--cream-dim); }
     .lang-toggle button.active { color: #2b3a2e; }
@@ -928,10 +934,8 @@
     .hero h1 { font-size: clamp(3.2rem, 9vw, 7rem); line-height: 1; }
     h2 { line-height: 1.12; }
     .hero-tagline { font-family: 'Jost', sans-serif; font-weight: 300; font-style: normal; font-size: clamp(1.05rem, 2.2vw, 1.3rem); letter-spacing: 0.02em; }
-      h2 em { color: #b08a0e; }
-    .photo-cercle { margin: 2.5rem 0 0; }
-    .photo-cercle img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; border-radius: 3px; }
-    .photo-cercle figcaption { font-size: 0.72rem; letter-spacing: 0.08em; color: var(--cream-dim); margin-top: 0.5rem; text-align: right; }
+      h2 em { color: #9a4fa6; }
+    .navbar-brand em { color: #9a4fa6; }
   </style>
 </head>
 <body class="fr">
@@ -970,6 +974,7 @@
     </p>
 
     <div class="hero-date"><span lang-inline="en">August 9–15, 2027</span><span lang-inline="fr">9–15 août 2027</span></div>
+    <div class="hero-credit">Photo : Atelier Nomis</div>
   </header>
 
   <!-- ─────────────── WHAT IT IS ─────────────── -->
@@ -989,11 +994,6 @@
       <p>Du 9 au 15 août 2027, première itération du Circlesong Camp : une semaine consacrée à LA PRATIQUE du Circlesong entre initié·es, dans un cadre reposant et ressourçant. On se retrouve pour créer de la musique ensemble et passer de bons moments.</p>
       <p>Des vacances constructives pour créer des liens dans la communauté et approfondir notre pratique de manière autonome. Un équilibre entre le temps ensemble, le temps de pratique, un peu de contenu pédagogique pour stimuler celleux qui le désirent, ET UNE RIVIÈRE !</p>
     </div>
-
-    <figure class="photo-cercle">
-      <img src="cercle.jpg" alt="Un cercle de chanteuses et chanteurs pieds nus dans une salle lumineuse, en pleine improvisation vocale" loading="lazy" />
-      <figcaption>Photo : Atelier Nomis</figcaption>
-    </figure>
 
     <div style="margin-top:2.5rem;">
       <div class="section-label" style="margin-bottom:1rem;">
