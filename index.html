@@ -24,7 +24,7 @@
       --bg2: #e6dbc7;
       --cream: #2b3a2e;
       --cream-dim: #56604f;
-      --gold: #9a4fa6;
+      --gold: #4e7f35;
       --terra: #5e7d4e;
       --sage: #6e8f5b;
       --sage-dim: #d9e4cf;
@@ -97,7 +97,7 @@
     .navbar-links a:hover { color: var(--cream); }
 
     .navbar-links a.cta {
-      border: 1px solid rgba(154,79,166,0.5);
+      border: 1px solid rgba(78,127,53,0.5);
       color: var(--gold);
     }
     .navbar-links a.cta:hover { background: var(--gold); color: var(--bg); }
@@ -135,7 +135,7 @@
 
     .nav-cta-item { display: none; }
     .navbar-right { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
-    .navbar-cta { border: 1px solid rgba(154,79,166,0.5); color: var(--gold); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.4rem 0.9rem; border-radius: 2px; text-decoration: none; transition: all 0.2s; white-space: nowrap; }
+    .navbar-cta { border: 1px solid rgba(78,127,53,0.5); color: var(--gold); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.4rem 0.9rem; border-radius: 2px; text-decoration: none; transition: all 0.2s; white-space: nowrap; }
     .navbar-cta:hover { background: var(--gold); color: var(--bg); }
 
     .nav-toggle {
@@ -219,7 +219,7 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(to bottom, rgba(120,60,130,0.25) 0%, rgba(120,60,130,0) 40%, rgba(120,60,130,0.35) 100%),
+        linear-gradient(to bottom, rgba(50,80,40,0.25) 0%, rgba(50,80,40,0) 40%, rgba(50,80,40,0.35) 100%),
         radial-gradient(ellipse 60% 50% at 50% 50%, rgba(247,221,132,0.25) 0%, transparent 70%);
       pointer-events: none;
     }
@@ -245,7 +245,7 @@
       font-size: 0.68rem;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: #f8eef8;
+      color: #f6f3e4;
       margin-bottom: 2rem;
       animation: fadeUp 1s ease both;
     }
@@ -271,7 +271,7 @@
       font-weight: 300;
       font-style: italic;
       font-size: clamp(1.05rem, 2.5vw, 1.45rem);
-      color: #f8eef8;
+      color: #f6f3e4;
       max-width: 540px;
       margin-bottom: 2.8rem;
       animation: fadeUp 1s 0.28s ease both;
@@ -807,10 +807,10 @@
     .cal .ev .en { font-size: 0.78rem; font-weight: 500; line-height: 1.3; }
     .cal .ev.logistics { background: rgba(43,58,46,0.06); }
     .cal .ev.logistics .en, .cal .ev.logistics .et { color: var(--cream-dim); }
-    .cal .ev.workshop { background: rgba(154,79,166,0.17); }
-    .cal .ev.workshop .en, .cal .ev.workshop .et { color: #84408f; }
-    .cal .ev.jam { background: rgba(154,79,166,0.09); }
-    .cal .ev.jam .en, .cal .ev.jam .et { color: #84408f; }
+    .cal .ev.workshop { background: rgba(242,210,107,0.55); }
+    .cal .ev.workshop .en, .cal .ev.workshop .et { color: #6b5208; }
+    .cal .ev.jam { background: rgba(242,210,107,0.3); }
+    .cal .ev.jam .en, .cal .ev.jam .et { color: #6b5208; }
     .cal .ev.social { background: rgba(110,143,91,0.2); }
     .cal .ev.social .en, .cal .ev.social .et { color: #4f6b40; }
     .cal .ev.free { border: 0.5px dashed var(--divider); background: transparent; }
@@ -875,7 +875,7 @@
       font-size: clamp(1rem, 2.5vw, 1.4rem);
       font-weight: 300;
       color: var(--gold);
-      border: 1px solid rgba(154,79,166,0.6);
+      border: 1px solid rgba(78,127,53,0.6);
       letter-spacing: 0.22em;
       text-transform: uppercase;
       padding: 0.4rem 2.4rem;
@@ -890,7 +890,7 @@
   
     /* ── CAMP CIRCLESONG THEME OVERRIDES ── */
     body { font-weight: 400; }
-    .hero { background-color: #a85fb3; background-image: radial-gradient(ellipse 70% 60% at 50% 110%, #f4cde6 0%, rgba(244,205,230,0) 70%), linear-gradient(180deg, #9d55a9 0%, #b46cbf 100%); }
+    .hero { background-color: #6a9452; background-image: radial-gradient(ellipse 70% 60% at 50% 110%, #f2d26b 0%, rgba(242,210,107,0) 70%), linear-gradient(180deg, #5f8a48 0%, #79a160 100%); }
     .hero::after { width: 520px; height: 520px; box-shadow: 0 0 0 1px rgba(247,244,239,0.35), 0 0 0 70px rgba(247,244,239,0.07), 0 0 0 71px rgba(247,244,239,0.22), 0 0 0 150px rgba(247,244,239,0.05), 0 0 0 151px rgba(247,244,239,0.16), 0 0 0 240px rgba(247,244,239,0.03); }
     .hero h1 em, .hero-date { color: #f7dd84; }
     .hero-date { border-color: rgba(247,221,132,0.75); }
@@ -903,7 +903,7 @@
     .organizers figure { margin: 0; }
     .organizers img, .org-ph { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 3px; }
     .org-ph { display: flex; align-items: center; justify-content: center;
-      background: radial-gradient(circle at 50% 120%, #f4cde6 0%, rgba(244,205,230,0) 60%), linear-gradient(180deg, #9d55a9, #b46cbf); }
+      background: radial-gradient(circle at 50% 120%, #f2d26b 0%, rgba(242,210,107,0) 60%), linear-gradient(180deg, #5f8a48, #79a160); }
     .org-ph span { width: 42%; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(247,244,239,0.6); box-shadow: 0 0 0 14px rgba(247,244,239,0.08), 0 0 0 15px rgba(247,244,239,0.25);
       display: flex; align-items: center; justify-content: center; font-family: 'Abril Fatface', serif; font-synthesis: none; font-style: italic; font-size: 2.2rem; color: #f7dd84; }
     .organizers figcaption { font-family: 'Abril Fatface', serif; font-synthesis: none; font-size: 1.15rem; color: var(--cream); margin-top: 0.7rem; }
@@ -917,7 +917,7 @@
     .info-card p, .info-card li { font-size: 0.9rem; color: var(--cream-dim); line-height: 1.7; max-width: none; }
     .info-card ul { list-style: none; padding: 0; }
     .info-card li::before { content: "– "; color: var(--sage); }
-    .info-card.accent { background: rgba(154,79,166,0.08); border-color: rgba(154,79,166,0.3); }
+    .info-card.accent { background: rgba(242,210,107,0.22); border-color: rgba(190,150,30,0.4); }
     .info-card.accent h3 { color: var(--gold); }
     @media (max-width: 700px) { .info-grid { grid-template-columns: minmax(0, 1fr); } }
     .rythme { list-style: none; font-size: 0.95rem; color: var(--cream-dim); line-height: 1.9; max-width: 620px; }
@@ -928,6 +928,7 @@
     .hero h1 { font-size: clamp(3.2rem, 9vw, 7rem); line-height: 1; }
     h2 { line-height: 1.12; }
     .hero-tagline { font-family: 'Jost', sans-serif; font-weight: 300; font-style: normal; font-size: clamp(1.05rem, 2.2vw, 1.3rem); letter-spacing: 0.02em; }
+      h2 em { color: #b08a0e; }
   </style>
 </head>
 <body class="fr">
