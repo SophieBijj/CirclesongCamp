@@ -945,18 +945,16 @@
     .tiers-cta:hover { background: #e9c24c; }
       .lodg { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border: 1px solid var(--divider); border-radius: 3px; overflow: hidden; margin-top: 1.6rem; }
     .lodg-card { padding: 1.8rem 1.4rem; background: rgba(255,255,255,0.35); }
-    .lodg-prices { border-top: 1px solid var(--divider); padding-top: 1rem; }
-    .lp-big { font-family: 'Abril Fatface', serif; font-synthesis: none; font-size: 2.2rem; line-height: 1; color: #9a4fa6; margin-bottom: 0.45rem; }
-    .lp-line { font-size: 0.78rem; line-height: 1.5; }
-    .lp-eb { color: #9a4fa6; }
-    .lp-reg { color: #1f2a20; }
-    .lp-now-reg { display: none; }
-    .lodg.after .lp-now-eb, .lodg.after .lp-eb { display: none; }
-    .lodg.after .lp-now-reg { display: inline; }
-    .lodg.after .lp-reg { display: none; }
     .lodg-card + .lodg-card { border-left: 1px solid var(--divider); }
     .lodg-name { font-family: 'Abril Fatface', serif; font-synthesis: none; font-size: 1.55rem; line-height: 1.1; color: var(--cream); }
     .lodg-desc { font-size: 0.8rem; color: var(--cream-dim); margin: 0.3rem 0 1.2rem; }
+    .lodg-price { margin-bottom: 0.8rem; }
+    .lp-eb { font-family: 'Abril Fatface', serif; font-synthesis: none; font-size: 2.2rem; color: #9a4fa6; line-height: 1; }
+    .lp-reg { display: none; font-family: 'Abril Fatface', serif; font-synthesis: none; font-size: 2.2rem; color: #9a4fa6; line-height: 1; }
+    .lodg-until { font-size: 0.72rem; letter-spacing: 0.06em; color: var(--sage); line-height: 1.5; }
+    .lu-reg { display: none; }
+    .lodg.after .lp-eb, .lodg.after .lu-eb { display: none; }
+    .lodg.after .lp-reg, .lodg.after .lu-reg { display: block; }
     @media (max-width: 860px) { .lodg { grid-template-columns: repeat(2, minmax(0,1fr)); } .lodg-card:nth-child(3) { border-left: none; } .lodg-card:nth-child(n+3) { border-top: 1px solid var(--divider); } }
   </style>
 </head>
@@ -1035,44 +1033,36 @@
       <p lang-content="fr">Prix par personne pour la semaine, selon l'hébergement. Les recettes servent à rémunérer les facilitateur·ices, à couvrir la location du lieu et l'organisation.</p>
       <div class="lodg" id="tiers">
         <div class="lodg-card">
-          <div class="tier-label">14 places</div>
+          <div class="tier-label">16 places</div>
           <div class="lodg-name">Camping</div>
           <div class="lodg-desc">Tente ou véhicule</div>
-          <div class="lodg-prices">
-            <div class="lp-big"><span class="lp-now-eb">250 €</span><span class="lp-now-reg">290 €</span></div>
-            <div class="lp-line lp-eb">Early bird jusqu'au 31 mars</div>
-            <div class="lp-line lp-reg">Régulier 290 €</div>
-          </div>
+          <div class="lodg-price"><span class="lp-eb">250 €</span><span class="lp-reg">290 €</span></div>
+          <div class="lodg-until lu-eb">Early bird jusqu'au 31 mars<br/>puis 290 €</div>
+          <div class="lodg-until lu-reg">Tarif régulier</div>
         </div>
         <div class="lodg-card">
           <div class="tier-label">5 places</div>
           <div class="lodg-name">Dortoir 5</div>
           <div class="lodg-desc">Dortoir partagé à 5</div>
-          <div class="lodg-prices">
-            <div class="lp-big"><span class="lp-now-eb">320 €</span><span class="lp-now-reg">350 €</span></div>
-            <div class="lp-line lp-eb">Early bird jusqu'au 31 mars</div>
-            <div class="lp-line lp-reg">Régulier 350 €</div>
-          </div>
+          <div class="lodg-price"><span class="lp-eb">320 €</span><span class="lp-reg">350 €</span></div>
+          <div class="lodg-until lu-eb">Early bird jusqu'au 31 mars<br/>puis 350 €</div>
+          <div class="lodg-until lu-reg">Tarif régulier</div>
         </div>
         <div class="lodg-card">
           <div class="tier-label">3 places</div>
           <div class="lodg-name">Dortoir 3</div>
           <div class="lodg-desc">Dortoir partagé à 3</div>
-          <div class="lodg-prices">
-            <div class="lp-big"><span class="lp-now-eb">340 €</span><span class="lp-now-reg">370 €</span></div>
-            <div class="lp-line lp-eb">Early bird jusqu'au 31 mars</div>
-            <div class="lp-line lp-reg">Régulier 370 €</div>
-          </div>
+          <div class="lodg-price"><span class="lp-eb">340 €</span><span class="lp-reg">370 €</span></div>
+          <div class="lodg-until lu-eb">Early bird jusqu'au 31 mars<br/>puis 370 €</div>
+          <div class="lodg-until lu-reg">Tarif régulier</div>
         </div>
         <div class="lodg-card">
-          <div class="tier-label">4 places</div>
-          <div class="lodg-name">Chambre solo</div>
-          <div class="lodg-desc">Chambre individuelle</div>
-          <div class="lodg-prices">
-            <div class="lp-big"><span class="lp-now-eb">450 €</span><span class="lp-now-reg">480 €</span></div>
-            <div class="lp-line lp-eb">Early bird jusqu'au 31 mars</div>
-            <div class="lp-line lp-reg">Régulier 480 €</div>
-          </div>
+          <div class="tier-label">2 places</div>
+          <div class="lodg-name">Chambre ou caravane solo</div>
+          <div class="lodg-desc">Pour une personne</div>
+          <div class="lodg-price"><span class="lp-eb">450 €</span><span class="lp-reg">480 €</span></div>
+          <div class="lodg-until lu-eb">Early bird jusqu'au 31 mars<br/>puis 480 €</div>
+          <div class="lodg-until lu-reg">Tarif régulier</div>
         </div>
       </div>
       <p class="tiers-note">Enfants : contactez-nous pour les détails.</p>
