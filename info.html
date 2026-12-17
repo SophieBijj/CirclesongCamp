@@ -945,20 +945,15 @@
     .tiers-cta:hover { background: #e9c24c; }
       .lodg { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border: 1px solid var(--divider); border-radius: 3px; overflow: hidden; margin-top: 1.6rem; }
     .lodg-card { padding: 1.8rem 1.4rem; background: rgba(255,255,255,0.35); }
-    .lodg-prices { border-top: 1px solid var(--divider); }
-    .lp-row { display: block; padding: 0.8rem 0; border-bottom: 1px dashed var(--divider); }
-    .lp-row:last-child { border-bottom: none; }
-    .lp-tag { font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.3; }
-    .lp-tag { display: block; margin-bottom: 0.35rem; }
-    .lp-tag small { display: block; font-size: 0.7rem; letter-spacing: 0.02em; text-transform: none; opacity: 0.85; margin-top: 0.1rem; }
-    .lp-val { font-family: 'Abril Fatface', serif; font-synthesis: none; white-space: nowrap; line-height: 1; }
-    .lp-row-eb .lp-tag { color: #9a4fa6; }
-    .lp-row-eb .lp-val { font-size: 2rem; color: #9a4fa6; }
-    .lp-row-reg .lp-tag { color: var(--cream-dim); }
-    .lp-row-reg .lp-val { font-size: 1.45rem; color: #1f2a20; }
-    .lodg.after .lp-row-eb { opacity: 0.45; }
-    .lodg.after .lp-row-eb .lp-val { text-decoration: line-through; font-size: 1.45rem; }
-    .lodg.after .lp-row-reg .lp-val { font-size: 2rem; }
+    .lodg-prices { border-top: 1px solid var(--divider); padding-top: 1rem; }
+    .lp-big { font-family: 'Abril Fatface', serif; font-synthesis: none; font-size: 2.2rem; line-height: 1; color: #9a4fa6; margin-bottom: 0.45rem; }
+    .lp-line { font-size: 0.78rem; line-height: 1.5; }
+    .lp-eb { color: #9a4fa6; }
+    .lp-reg { color: #1f2a20; }
+    .lp-now-reg { display: none; }
+    .lodg.after .lp-now-eb, .lodg.after .lp-eb { display: none; }
+    .lodg.after .lp-now-reg { display: inline; }
+    .lodg.after .lp-reg { display: none; }
     .lodg-card + .lodg-card { border-left: 1px solid var(--divider); }
     .lodg-name { font-family: 'Abril Fatface', serif; font-synthesis: none; font-size: 1.55rem; line-height: 1.1; color: var(--cream); }
     .lodg-desc { font-size: 0.8rem; color: var(--cream-dim); margin: 0.3rem 0 1.2rem; }
@@ -1044,8 +1039,9 @@
           <div class="lodg-name">Camping</div>
           <div class="lodg-desc">Tente ou véhicule</div>
           <div class="lodg-prices">
-            <div class="lp-row lp-row-eb"><span class="lp-tag">Early bird<small>jusqu'au 31 mars</small></span><span class="lp-val">250 €</span></div>
-            <div class="lp-row lp-row-reg"><span class="lp-tag">Régulier<small>dès le 1er avril</small></span><span class="lp-val">290 €</span></div>
+            <div class="lp-big"><span class="lp-now-eb">250 €</span><span class="lp-now-reg">290 €</span></div>
+            <div class="lp-line lp-eb">Early bird jusqu'au 31 mars</div>
+            <div class="lp-line lp-reg">Régulier 290 €</div>
           </div>
         </div>
         <div class="lodg-card">
@@ -1053,8 +1049,9 @@
           <div class="lodg-name">Dortoir 5</div>
           <div class="lodg-desc">Dortoir partagé à 5</div>
           <div class="lodg-prices">
-            <div class="lp-row lp-row-eb"><span class="lp-tag">Early bird<small>jusqu'au 31 mars</small></span><span class="lp-val">320 €</span></div>
-            <div class="lp-row lp-row-reg"><span class="lp-tag">Régulier<small>dès le 1er avril</small></span><span class="lp-val">350 €</span></div>
+            <div class="lp-big"><span class="lp-now-eb">320 €</span><span class="lp-now-reg">350 €</span></div>
+            <div class="lp-line lp-eb">Early bird jusqu'au 31 mars</div>
+            <div class="lp-line lp-reg">Régulier 350 €</div>
           </div>
         </div>
         <div class="lodg-card">
@@ -1062,8 +1059,9 @@
           <div class="lodg-name">Dortoir 3</div>
           <div class="lodg-desc">Dortoir partagé à 3</div>
           <div class="lodg-prices">
-            <div class="lp-row lp-row-eb"><span class="lp-tag">Early bird<small>jusqu'au 31 mars</small></span><span class="lp-val">340 €</span></div>
-            <div class="lp-row lp-row-reg"><span class="lp-tag">Régulier<small>dès le 1er avril</small></span><span class="lp-val">370 €</span></div>
+            <div class="lp-big"><span class="lp-now-eb">340 €</span><span class="lp-now-reg">370 €</span></div>
+            <div class="lp-line lp-eb">Early bird jusqu'au 31 mars</div>
+            <div class="lp-line lp-reg">Régulier 370 €</div>
           </div>
         </div>
         <div class="lodg-card">
@@ -1071,8 +1069,9 @@
           <div class="lodg-name">Chambre solo</div>
           <div class="lodg-desc">Chambre individuelle</div>
           <div class="lodg-prices">
-            <div class="lp-row lp-row-eb"><span class="lp-tag">Early bird<small>jusqu'au 31 mars</small></span><span class="lp-val">450 €</span></div>
-            <div class="lp-row lp-row-reg"><span class="lp-tag">Régulier<small>dès le 1er avril</small></span><span class="lp-val">480 €</span></div>
+            <div class="lp-big"><span class="lp-now-eb">450 €</span><span class="lp-now-reg">480 €</span></div>
+            <div class="lp-line lp-eb">Early bird jusqu'au 31 mars</div>
+            <div class="lp-line lp-reg">Régulier 480 €</div>
           </div>
         </div>
       </div>
