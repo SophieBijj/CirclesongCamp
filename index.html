@@ -950,10 +950,10 @@
       <li><a href="#schedule"><span lang-inline="en">Schedule</span><span lang-inline="fr">Horaire</span></a></li>
       <li><a href="team.html"><span lang-inline="en">Team</span><span lang-inline="fr">Équipe</span></a></li>
       <li><a href="info.html"><span lang-inline="en">Info</span><span lang-inline="fr">Infos</span></a></li>
-      <li class="nav-cta-item"><a href="#contact" class="cta"><span lang-inline="en">Register</span><span lang-inline="fr">S'inscrire</span></a></li>
+      <li class="nav-cta-item"><a href="https://docs.google.com/forms/d/e/1FAIpQLSfoGJT---eEYZfx27omtJcogC8Jk2kLsWiT5LFsaO1__0MBWg/viewform" target="_blank" rel="noopener" class="cta"><span lang-inline="en">Register</span><span lang-inline="fr">S'inscrire</span></a></li>
     </ul>
     <div class="navbar-right">
-      <a href="#contact" class="navbar-cta"><span lang-inline="en">Register</span><span lang-inline="fr">S'inscrire</span></a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfoGJT---eEYZfx27omtJcogC8Jk2kLsWiT5LFsaO1__0MBWg/viewform" target="_blank" rel="noopener" class="navbar-cta"><span lang-inline="en">Register</span><span lang-inline="fr">S'inscrire</span></a>
       <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">☰</button>
       <div class="lang-toggle" role="navigation" aria-label="Language">
         <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
@@ -1209,74 +1209,17 @@
         <span lang-inline="fr">S'inscrire</span>
       </div>
 
-      <!-- ── MAILING LIST (shown before LAUNCH) ── -->
-      <div id="mailing-section">
-        <div lang-content="en">
-          <h2>Registration opens<br/><em>soon.</em></h2>
-          <p>Leave your info below to be added to our mailing list and you'll be the first to know when registration goes live.</p>
-        </div>
-
-        <div lang-content="fr">
-          <h2>Inscriptions<br/><em>bientôt ouvertes.</em></h2>
-          <p>Places limitées : un petit groupe de 30 personnes maximum, en sous-groupes de pratique de 10 à 12 personnes. Laissez votre nom et votre courriel pour être prévenu·e dès l'ouverture des inscriptions.</p>
-        </div>
-
-        <form id="interest-form" action="https://formspree.io/f/FORMSPREE_ID" method="POST">
-          <div class="form-row">
-            <div class="field">
-              <label for="name">
-                <span lang-inline="en">Name</span>
-                <span lang-inline="fr">Nom</span>
-              </label>
-              <input type="text" id="name" name="name" placeholder="Your name / Votre nom" />
-            </div>
-            <div class="field">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" required placeholder="your@email.com" />
-            </div>
-          </div>
-
-          <div class="field" style="margin-top:1rem;">
-            <label for="enfants">
-              <span lang-inline="en">Coming with children? If so, how many?</span>
-              <span lang-inline="fr">Venez-vous avec des enfants ? Si oui, combien ?</span>
-            </label>
-            <input type="text" id="enfants" name="enfants" placeholder="Non / Oui, 2 enfants (âges)" />
-          </div>
-
-          <div class="field" style="margin-top:1rem;">
-            <label for="comments">
-              <span lang-inline="en">Comments / Questions <em style="font-style:normal; opacity:0.6;">(optional)</em></span>
-              <span lang-inline="fr">Commentaires / Questions <em style="font-style:normal; opacity:0.6;">(optionnel)</em></span>
-            </label>
-            <textarea id="comments" name="comments" placeholder="..."></textarea>
-          </div>
-
-          <input type="hidden" name="_subject" value="Circlesong Camp – Interest List" />
-
-          <button type="submit" class="submit-btn">
-            <span lang-inline="en">Join the mailing list →</span>
-            <span lang-inline="fr">Rejoindre la liste de diffusion →</span>
-          </button>
-        </form>
-
-        <div class="success-msg" id="success-msg">
-          <span lang-inline="en">You're on the list. See you in the circle.</span>
-          <span lang-inline="fr">C'est noté! On vous écrit dès l'ouverture des inscriptions.</span>
-        </div>
-      </div>
-
       <!-- ── REGISTRATION OPEN (shown from LAUNCH) ── -->
-      <div id="register-open-section" style="display:none;">
+      <div id="register-open-section">
         <div lang-content="en">
           <h2>Registration<br/><em>is open.</em></h2>
           <p>Secure your spot at Circlesong Camp, August 9–15, 2027 in Dun, Ariège.</p>
         </div>
         <div lang-content="fr">
           <h2>Les inscriptions<br/><em>sont ouvertes.</em></h2>
-          <p>Réservez votre place à Circlesong Camp, du 9 au 15 août 2027 à Dun, en Ariège. Places limitées : 30 personnes maximum.</p>
+          <p>Réservez votre place à Circlesong Camp, du 9 au 15 août 2027 à Dun, en Ariège. Places limitées : un petit groupe de 30 personnes maximum, en sous-groupes de pratique de 10 à 12 personnes.</p>
         </div>
-        <a id="register-link" href="#" target="_blank" rel="noopener" class="submit-btn" style="display:inline-block; text-decoration:none; margin-top:1.5rem; text-align:center;">
+        <a id="register-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfoGJT---eEYZfx27omtJcogC8Jk2kLsWiT5LFsaO1__0MBWg/viewform" target="_blank" rel="noopener" class="submit-btn" style="display:inline-block; text-decoration:none; margin-top:1.5rem; text-align:center;">
           <span lang-inline="en">Register now →</span>
           <span lang-inline="fr">S'inscrire maintenant →</span>
         </a>
@@ -1337,44 +1280,6 @@
     try { savedLang = localStorage.getItem('csc-lang'); } catch (e) {}
     const browserLang = navigator.language.startsWith('fr') ? 'fr' : 'en';
     setLang('fr'); // Anglais désactivé pour l'instant. Pour le réactiver : setLang(savedLang || 'fr');
-
-    // Registration open switch: set FORM_URL and LAUNCH (UTC) when ready
-    const FORM_URL = '';
-    const LAUNCH = null; // e.g. new Date('2027-03-01T22:00:00Z')
-    const isPreview = new URLSearchParams(location.search).get('preview') === 'registration';
-    const regOpen = isPreview || (LAUNCH && new Date() >= LAUNCH);
-
-    if (regOpen) {
-      document.getElementById('mailing-section').style.display = 'none';
-      document.getElementById('register-open-section').style.display = 'block';
-      document.getElementById('register-link').href = FORM_URL || '#';
-      document.querySelectorAll('a.navbar-cta, .nav-cta-item a.cta').forEach(a => {
-        a.href = FORM_URL || '#contact';
-        a.target = '_blank';
-        a.rel = 'noopener';
-      });
-    }
-
-    // Formspree AJAX submission
-    const form = document.getElementById('interest-form');
-    if (form) form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (form.action.includes('FORMSPREE_ID')) { // preview mode, no form ID yet
-        form.style.display = 'none';
-        document.getElementById('success-msg').style.display = 'block';
-        return;
-      }
-      const data = new FormData(form);
-      try {
-        const res = await fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
-        if (res.ok) {
-          form.style.display = 'none';
-          document.getElementById('success-msg').style.display = 'block';
-        }
-      } catch (err) {
-        form.submit();
-      }
-    });
 
     // Hamburger menu
     document.getElementById('nav-toggle').addEventListener('click', () => {
