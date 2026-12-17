@@ -754,11 +754,11 @@
     .sched { overflow-x: auto; padding: 2rem 0 0; }
     .cal {
       display: grid;
-      grid-template-columns: 28px repeat(7, minmax(0, 1fr));
-      grid-template-rows: 46px 18px 18px 18px 18px 18px 18px 18px 18px 18px 18px 18px 18px 18px 18px 7px 7px 7px 7px 7px 7px 7px 7px 7px 7px 7px 7px 7px 7px 18px 18px 18px 18px 18px 18px 18px 18px 18px 18px 18px 18px 18px 18px 18px 18px 18px 18px 18px 18px 18px 18px 18px 18px 18px 18px;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      grid-template-rows: 52px 40px 64px 52px 64px 44px 50px;
+      row-gap: 4px;
       column-gap: 6px;
-      row-gap: 0;
-      min-width: 720px;
+      min-width: 680px;
     }
     .cal .dh {
       font-size: 0.58rem;
@@ -790,7 +790,7 @@
       border-radius: 2px;
       padding: 3px 5px;
       overflow: hidden;
-      margin: 1px 0;
+      margin: 0;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -805,14 +805,14 @@
       opacity: 0.75;
     }
     .cal .ev .en { font-size: 0.78rem; font-weight: 500; line-height: 1.3; }
-    .cal .ev.logistics { background: rgba(108,119,198,0.18); }
-    .cal .ev.logistics .en, .cal .ev.logistics .et { color: #4f5aa6; }
-    .cal .ev.workshop { background: rgba(184,96,90,0.15); }
-    .cal .ev.workshop .en, .cal .ev.workshop .et { color: #b8605a; }
-    .cal .ev.jam { background: rgba(90,100,176,0.22); }
-    .cal .ev.jam .en, .cal .ev.jam .et { color: #5a64b0; }
-    .cal .ev.social { background: rgba(42,45,77,0.09); }
-    .cal .ev.social .en, .cal .ev.social .et { color: var(--cream-dim); }
+    .cal .ev.logistics { background: rgba(42,45,77,0.06); }
+    .cal .ev.logistics .en, .cal .ev.logistics .et { color: var(--cream-dim); }
+    .cal .ev.workshop { background: rgba(184,96,90,0.17); }
+    .cal .ev.workshop .en, .cal .ev.workshop .et { color: #a2524c; }
+    .cal .ev.jam { background: rgba(184,96,90,0.09); }
+    .cal .ev.jam .en, .cal .ev.jam .et { color: #a2524c; }
+    .cal .ev.social { background: rgba(108,119,198,0.2); }
+    .cal .ev.social .en, .cal .ev.social .et { color: #4f5aa6; }
     .cal .ev.free { border: 0.5px dashed var(--divider); background: transparent; }
     .cal .ev.free .en { color: rgba(91,94,124,0.55); font-style: italic; font-weight: 300; }
     .cal .ev.free .et { color: rgba(91,94,124,0.35); }
@@ -910,6 +910,19 @@
     @media (max-width: 480px) { .organizers { gap: 0.7rem; } .org-ph span { font-size: 1.6rem; } }
     /* Anglais désactivé pour l'instant : retirer cette ligne pour réafficher le bouton EN/FR */
     .lang-toggle { display: none !important; }
+    /* infos pratiques */
+    .info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; margin-top: 2rem; }
+    .info-card { background: rgba(255,255,255,0.45); border: 1px solid var(--divider); border-radius: 3px; padding: 1.5rem 1.6rem; }
+    .info-card h3, .infos-h3 { font-family: 'Abril Fatface', serif; font-synthesis: none; font-weight: 400; font-size: 1.35rem; color: var(--cream); margin-bottom: 0.6rem; }
+    .info-card p, .info-card li { font-size: 0.9rem; color: var(--cream-dim); line-height: 1.7; max-width: none; }
+    .info-card ul { list-style: none; padding: 0; }
+    .info-card li::before { content: "– "; color: var(--sage); }
+    .info-card.accent { background: rgba(184,96,90,0.08); border-color: rgba(184,96,90,0.3); }
+    .info-card.accent h3 { color: var(--gold); }
+    @media (max-width: 700px) { .info-grid { grid-template-columns: minmax(0, 1fr); } }
+    .rythme { list-style: none; font-size: 0.95rem; color: var(--cream-dim); line-height: 1.9; max-width: 620px; }
+    .rythme li { padding-left: 1.1rem; text-indent: -1.1rem; }
+    .rythme li::before { content: "–"; color: var(--sage); margin-right: 0.5rem; }
     /* Abril Fatface : pas d'italique, les mots en <em> se distinguent par la couleur */
     h1, h2, .hero h1 { font-weight: 400; letter-spacing: 0; }
     .hero h1 { font-size: clamp(3.2rem, 9vw, 7rem); line-height: 1; }
@@ -968,8 +981,9 @@
     </div>
 
     <div lang-content="fr">
-      <h2>Sept jours<br/><em>pour pratiquer.</em></h2>
-      <p>Circlesong Camp réunit, au pied des Pyrénées, des personnes qui connaissent déjà le Circlesong et y sont autonomes. Nous avons suivi beaucoup de stages : cette semaine, on se retrouve pour mettre les outils en pratique, créer de la musique ensemble et faire vivre notre communauté. Deux fois par jour, on se retrouve en cercle pour entrer au centre, proposer, mener, soutenir et se laisser surprendre. Un peu de contenu pédagogique vient relancer la pratique. Le reste du temps est à vous : rivière, sieste, balades... et chants dans l'herbe!</p>
+      <h2>Sept jours<br/><em>de pratique.</em></h2>
+      <p>Du 9 au 15 août 2027, première itération du Circlesong Camp : une semaine consacrée à LA PRATIQUE du Circlesong entre initié·es, dans un cadre reposant et ressourçant. On se retrouve pour créer de la musique ensemble et passer de bons moments.</p>
+      <p>Des vacances constructives pour créer des liens dans la communauté et approfondir notre pratique de manière autonome. Un équilibre entre le temps ensemble, le temps de pratique, un peu de contenu pédagogique pour stimuler celleux qui le désirent, ET UNE RIVIÈRE !</p>
     </div>
 
     <div style="margin-top:2.5rem;">
@@ -978,22 +992,74 @@
         <span lang-inline="fr">La semaine en bref</span>
       </div>
       <ul style="list-style:none; font-size:0.88rem; color:var(--cream-dim); line-height:2;">
-        <li><span style="color:var(--sage); margin-right:0.5rem;">–</span><span lang-inline="en">Seven days in the Ariège countryside</span><span lang-inline="fr">7 jours au Moulin de Dun, en Ariège</span></li>
-        <li><span style="color:var(--sage); margin-right:0.5rem;">–</span><span lang-inline="en">A community gathering to make music together</span><span lang-inline="fr">Une communauté qui se retrouve pour créer de la musique ensemble</span></li>
-        <li><span style="color:var(--sage); margin-right:0.5rem;">–</span><span lang-inline="en">Practice: two circlesong circles a day</span><span lang-inline="fr">2 temps de pratique Circlesong par jour</span></li>
-        <li><span style="color:var(--sage); margin-right:0.5rem;">–</span><span lang-inline="en">Teaching content: a little, to spark the practice</span><span lang-inline="fr">Un peu de contenu pédagogique pour relancer la pratique</span></li>
-        <li><span style="color:var(--sage); margin-right:0.5rem;">–</span><span lang-inline="en">Evening campfire, song sharing &amp; swimming</span><span lang-inline="fr">Des soirées pour chanter, danser et partager : co-impro, concert, contact impro, jam</span></li>
-        <li><span style="color:var(--sage); margin-right:0.5rem;">–</span><span lang-inline="en">Camping (BYO gear)</span><span lang-inline="fr">Hébergement en dortoir, en chambre ou en camping</span></li>
-        <li><span style="color:var(--sage); margin-right:0.5rem;">–</span><span lang-inline="en">For autonomous circlesong practitioners: <a href="#prerequis" style="color:var(--gold);">see prerequisites</a></span><span lang-inline="fr">Repas cuisinés ensemble</span></li>
-        <li><span style="color:var(--sage); margin-right:0.5rem;">–</span><span lang-inline="en"></span><span lang-inline="fr">Réservé aux personnes autonomes en Circlesong : <a href="#prerequis" style="color:var(--gold);">voir les prérequis</a></span></li>
+        <li><span style="color:var(--sage); margin-right:0.5rem;">–</span><span lang-inline="fr">Retrouvailles de la communauté d'impro vocale</span></li>
+        <li><span style="color:var(--sage); margin-right:0.5rem;">–</span><span lang-inline="fr">Un petit groupe de 30 personnes maximum</span></li>
+        <li><span style="color:var(--sage); margin-right:0.5rem;">–</span><span lang-inline="fr">2 temps de pratique Circlesong par jour, contenu pédagogique optionnel</span></li>
+        <li><span style="color:var(--sage); margin-right:0.5rem;">–</span><span lang-inline="fr">Repos, baignades et co-impros sous les arbres ariégeois</span></li>
+        <li><span style="color:var(--sage); margin-right:0.5rem;">–</span><span lang-inline="fr">Soirées concert, contact impro, jam et scène ouverte</span></li>
+        <li><span style="color:var(--sage); margin-right:0.5rem;">–</span><span lang-inline="fr">Système de repas collectifs (tu cuisines 2 fois, tu manges 12 fois)</span></li>
+        <li><span style="color:var(--sage); margin-right:0.5rem;">–</span><span lang-inline="fr">Réservé aux personnes autonomes en Circlesong : <a href="#prerequis" style="color:var(--gold);">voir les prérequis</a></span></li>
       </ul>
-      <p style="margin-top:1.5rem; font-size:0.82rem;">
-        <a href="lieu.html" style="color:var(--gold); text-decoration:underline; text-underline-offset:3px; letter-spacing:0.05em;">
-          <span lang-inline="en">The venue, what to bring, meals →</span>
-          <span lang-inline="fr">Infos sur le lieu, quoi apporter, repas →</span>
-        </a>
-      </p>
     </div>
+  </section>
+
+  <!-- ─────────────── INFOS PRATIQUES + TARIFS ─────────────── -->
+  <span id="pricing"></span>
+  <section id="infos">
+    <div class="section-label">
+      <span lang-inline="en">Practical info</span>
+      <span lang-inline="fr">Infos</span>
+    </div>
+
+    <div lang-content="fr">
+      <h2>Détails techniques<br/><em>et tarifs.</em></h2>
+      <p>Hébergement en dortoir, en chambre ou en camping.</p>
+      <p>Quelques semaines avant l'évènement, courant juin, tu recevras un mail d'infos pratiques avec tout ce qu'il faut savoir ; il contiendra notamment une petite liste indicative des choses à mettre dans ta valise, le tableau d'organisation pour les repas, etc. Si tu es curieux·se d'ici là, voici quelques éléments :</p>
+    </div>
+    <div lang-content="en">
+      <h2>Practical details<br/><em>and pricing.</em></h2>
+      <p>Accommodation in dorms, rooms or camping. A few weeks before the event, in June, you will receive an email with all the practical info.</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h3><span lang-inline="fr">Le lieu</span><span lang-inline="en">The venue</span></h3>
+        <ul lang-content="fr">
+          <li>Il y a une piscine (et une rivière !)</li>
+          <li>Toilettes sèches, en extérieur comme en intérieur</li>
+          <li>Prévoir seulement des produits cosmétiques écologiques</li>
+          <li>Prévoir d'apporter des draps</li>
+        </ul>
+        <ul lang-content="en">
+          <li>There is a pool (and a river!)</li>
+          <li>Dry toilets, outdoors and indoors</li>
+          <li>Eco-friendly toiletries only</li>
+          <li>Bring your own sheets</li>
+        </ul>
+      </div>
+      <div class="info-card accent">
+        <h3><span lang-inline="fr">Autogestion collective de la nourriture</span><span lang-inline="en">Self-managed meals</span></h3>
+        <div lang-content="fr">
+          <p>Vous devrez vous inscrire à 2 créneaux différents de cuisine et 2 créneaux différents de vaisselle et rangement. À chaque fois que tu es de cuisine, tu dois prévoir de quoi faire à manger pour environ 8 personnes : plat principal + dessert optionnel. Vous serez 4 cuisiniers par repas et nous serons une trentaine à chaque repas : vos 4 propositions se compléteront.</p>
+          <p>Un tableau d'organisation vous sera communiqué à l'approche de l'évènement. Nous aurons accès à deux cuisines équipées, avec chacune une gazinière 4 feux, four, frigo, lave-vaisselle, bouilloire, cafetière, ustensiles de cuisine, plats, verres, tasses, couverts et assiettes.</p>
+        </div>
+        <div lang-content="en"><p>Everyone signs up for 2 cooking slots and 2 dishwashing and tidying slots. Each cooking slot means preparing a main dish (plus optional dessert) for about 8 people; 4 cooks per meal, about 30 people per meal.</p></div>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem;">
+      <h3 class="infos-h3"><span lang-inline="fr">Tarifs</span><span lang-inline="en">Pricing</span></h3>
+      <p lang-content="fr">Les tarifs seront annoncés à l'ouverture des inscriptions, avec un tarif réduit pour les personnes qui s'inscrivent tôt. S'engager tôt nous aide beaucoup à organiser la semaine. Les recettes servent à rémunérer les facilitateur·ices, à couvrir la location du lieu et l'organisation.</p>
+      <p lang-content="en">Prices will be announced when registration opens, with an early-bird rate. The costs of this event go to paying facilitators, the venue and the organizers.</p>
+      <p><span lang-inline="en">Nobody will be turned away for lack of funds: if the financial side is an issue, write to us at bijj.inspire@gmail.com.</span><span lang-inline="fr">Personne ne sera refusé·e faute de moyens : si l'aspect financier pose problème, écrivez-nous à bijj.inspire@gmail.com.</span></p>
+    </div>
+
+    <p style="margin-top:1.5rem; font-size:0.82rem;">
+      <a href="lieu.html" style="color:var(--gold); text-decoration:underline; text-underline-offset:3px; letter-spacing:0.05em;">
+        <span lang-inline="en">All the venue info →</span>
+        <span lang-inline="fr">Toutes les infos sur le lieu →</span>
+      </a>
+    </p>
   </section>
 
   <!-- ─────────────── PREREQUISITES ─────────────── -->
@@ -1010,7 +1076,7 @@
 
     <div lang-content="fr">
       <h2>Avant<br/><em>de vous inscrire.</em></h2>
-      <p>Pour que la pratique puisse aller loin dès le premier cercle, la semaine est réservée aux personnes qui connaissent déjà le Circlesong. Pour participer, vous devez pouvoir :</p>
+      <p>Pour que la pratique puisse aller loin dès le premier cercle, la semaine est réservée aux personnes qui connaissent déjà bien les Circlesongs. Pour participer, vous devez pouvoir :</p>
     </div>
 
     <ul style="list-style:none; margin-top:1.5rem; font-size:0.92rem; color:var(--cream-dim); line-height:1.9;">
@@ -1018,12 +1084,13 @@
         <li><span style="color:var(--gold); margin-right:0.6rem;">✓</span><span lang-inline="en">hold a rhythmically complex loop, with syncopations and off-beats</span><span lang-inline="fr">tenir une boucle rythmique complexe, avec syncopes et contretemps</span></li>
         <li><span style="color:var(--gold); margin-right:0.6rem;">✓</span><span lang-inline="en">find and/or hold a percussive loop (beatbox or body percussion)</span><span lang-inline="fr">trouver et tenir une boucle percussive (beatbox ou body percussion)</span></li>
         <li><span style="color:var(--gold); margin-right:0.6rem;">✓</span><span lang-inline="en">adapt your volume and timbre to your section and to the soloist</span><span lang-inline="fr">adapter votre volume et votre timbre à votre pupitre et au soliste</span></li>
-        <li><span style="color:var(--gold); margin-right:0.6rem;">✓</span><span lang-inline="en">be exposed and sing solos</span><span lang-inline="fr">vous exposer et faire des solos</span></li>
+        <li><span style="color:var(--gold); margin-right:0.6rem;">✓</span><span lang-inline="en">be exposed and sing solos</span><span lang-inline="fr">faire des solos</span></li>
+        <li><span style="color:var(--gold); margin-right:0.6rem;">✓</span><span lang-inline="en">have already composed twenty 3-loop circlesongs while soloing</span><span lang-inline="fr">avoir déjà composé vingt circlesongs à 3 boucles en faisant un solo</span></li>
     </ul>
 
     <p style="margin-top:1.5rem; font-size:0.85rem;">
-      <span lang-inline="en">If in doubt, contact us: bijj.inspire@gmail.com</span>
-      <span lang-inline="fr">Un doute ? Écrivez-nous : bijj.inspire@gmail.com</span>
+      <span lang-inline="en">If in doubt, contact us: marie.mathilde.durand@gmail.com</span>
+      <span lang-inline="fr">Un doute ? Écrivez-nous : marie.mathilde.durand@gmail.com</span>
     </p>
   </section>
 
@@ -1042,7 +1109,12 @@
 
       <div lang-content="fr">
         <h2>Le rythme<br/><em>de la semaine.</em></h2>
-        <p>Chaque journée commence par une mise en corps, puis alterne pratique Circlesong et contenu pédagogique. Les après-midis laissent du temps pour la rivière et le repos. Les soirées se passent à chanter, danser et partager.</p>
+        <ul class="rythme">
+          <li>Mise en corps le matin à 9h, suivie de 3 heures de pratique libre et/ou thématique</li>
+          <li>Temps libre de 12h30 à 16h pour le repas, repos, rivière, co-impro</li>
+          <li>Deuxième session de pratique en fin de journée (en mode travail thématique ou pratique libre)</li>
+          <li>Soirées concert, contact impro, jam et scène ouverte</li>
+        </ul>
       </div>
 
       <div class="sched">
@@ -1054,69 +1126,62 @@
         </div>
         <div class="cal">
 
-          <div style="grid-column:1;grid-row:1"></div>
-          <div class="dh" style="grid-column:2;grid-row:1"><span class="len">Mon</span><span class="lfr">Lun</span><div class="dd"><span class="len">Aug 9</span><span class="lfr">9 août</span></div></div>
-          <div class="dh" style="grid-column:3;grid-row:1"><span class="len">Tue</span><span class="lfr">Mar</span><div class="dd"><span class="len">Aug 10</span><span class="lfr">10 août</span></div></div>
-          <div class="dh" style="grid-column:4;grid-row:1"><span class="len">Wed</span><span class="lfr">Mer</span><div class="dd"><span class="len">Aug 11</span><span class="lfr">11 août</span></div></div>
-          <div class="dh" style="grid-column:5;grid-row:1"><span class="len">Thu</span><span class="lfr">Jeu</span><div class="dd"><span class="len">Aug 12</span><span class="lfr">12 août</span></div></div>
-          <div class="dh" style="grid-column:6;grid-row:1"><span class="len">Fri</span><span class="lfr">Ven</span><div class="dd"><span class="len">Aug 13</span><span class="lfr">13 août</span></div></div>
-          <div class="dh" style="grid-column:7;grid-row:1"><span class="len">Sat</span><span class="lfr">Sam</span><div class="dd"><span class="len">Aug 14</span><span class="lfr">14 août</span></div></div>
-          <div class="dh" style="grid-column:8;grid-row:1"><span class="len">Sun</span><span class="lfr">Dim</span><div class="dd"><span class="len">Aug 15</span><span class="lfr">15 août</span></div></div>
-          <div class="tl" style="grid-column:1;grid-row:2">9h</div>
-          <div class="tl" style="grid-column:1;grid-row:6">10h</div>
-          <div class="tl" style="grid-column:1;grid-row:14">12h</div>
-                    <div class="tl" style="grid-column:1;grid-row:30">16h</div>
-          <div class="tl" style="grid-column:1;grid-row:38">18h</div>
-          <div class="tl" style="grid-column:1;grid-row:46">20h</div>
-          <div class="tl" style="grid-column:1;grid-row:54">22h</div>
+          
+          <div class="dh" style="grid-column:1;grid-row:1"><span class="len">Mon</span><span class="lfr">Lun</span><div class="dd"><span class="len">Aug 9</span><span class="lfr">9 août</span></div></div>
+          <div class="dh" style="grid-column:2;grid-row:1"><span class="len">Tue</span><span class="lfr">Mar</span><div class="dd"><span class="len">Aug 10</span><span class="lfr">10 août</span></div></div>
+          <div class="dh" style="grid-column:3;grid-row:1"><span class="len">Wed</span><span class="lfr">Mer</span><div class="dd"><span class="len">Aug 11</span><span class="lfr">11 août</span></div></div>
+          <div class="dh" style="grid-column:4;grid-row:1"><span class="len">Thu</span><span class="lfr">Jeu</span><div class="dd"><span class="len">Aug 12</span><span class="lfr">12 août</span></div></div>
+          <div class="dh" style="grid-column:5;grid-row:1"><span class="len">Fri</span><span class="lfr">Ven</span><div class="dd"><span class="len">Aug 13</span><span class="lfr">13 août</span></div></div>
+          <div class="dh" style="grid-column:6;grid-row:1"><span class="len">Sat</span><span class="lfr">Sam</span><div class="dd"><span class="len">Aug 14</span><span class="lfr">14 août</span></div></div>
+          <div class="dh" style="grid-column:7;grid-row:1"><span class="len">Sun</span><span class="lfr">Dim</span><div class="dd"><span class="len">Aug 15</span><span class="lfr">15 août</span></div></div>
 
           <!-- LUN 9 -->
-          <div class="ev logistics" style="grid-column:2;grid-row:30/42"><div class="et">16h – 19h</div><div class="en"><span class="len">Arrivals</span><span class="lfr">Arrivées</span></div></div>
-          <div class="ev free" style="grid-column:2;grid-row:42/48"><div class="et">19h – 20h30</div><div class="en"><span class="len">Dinner</span><span class="lfr">Repas du soir</span></div></div>
-          <div class="ev social" style="grid-column:2;grid-row:50/56"><div class="et">21h</div><div class="en"><span class="len">Chill social evening</span><span class="lfr">Soirée sociale chill</span></div></div>
+          <div class="ev logistics" style="grid-column:1;grid-row:5"><div class="et">16h – 19h</div><div class="en"><span class="len">Arrivals</span><span class="lfr">Arrivées</span></div></div>
+          <div class="ev free" style="grid-column:1;grid-row:6"><div class="et">19h – 20h30</div><div class="en"><span class="len">Dinner</span><span class="lfr">Repas du soir</span></div></div>
+          <div class="ev social" style="grid-column:1;grid-row:7"><div class="et">21h</div><div class="en"><span class="len">Chill social evening</span><span class="lfr">Soirée sociale chill</span></div></div>
 
           <!-- MAR 10 -->
-          <div class="ev logistics" style="grid-column:3;grid-row:6/8"><div class="en"><span class="len">Opening circle</span><span class="lfr">Cercle d'ouverture</span></div></div>
-          <div class="ev workshop" style="grid-column:3;grid-row:8/16"><div class="et">10h30 – 12h30</div><div class="en"><span class="len">Circlesong practice!</span><span class="lfr">Pratique Circlesong!</span></div></div>
-          <div class="ev free" style="grid-column:3;grid-row:16/30"><div class="et">12h30 – 16h</div><div class="en"><span class="len">Lunch &amp; free time</span><span class="lfr">Repas du midi et temps libre</span></div></div>
-          <div class="ev workshop" style="grid-column:3;grid-row:30/42"><div class="et">16h – 19h</div><div class="en"><span class="len">Circlesong practice!</span><span class="lfr">Pratique Circlesong!</span></div></div>
-          <div class="ev free" style="grid-column:3;grid-row:42/48"><div class="et">19h – 20h30</div><div class="en"><span class="len">Dinner</span><span class="lfr">Repas du soir</span></div></div>
-          <div class="ev social" style="grid-column:3;grid-row:50/56"><div class="et">21h</div><div class="en"><span class="len">Social evening</span><span class="lfr">Soirée sociale</span></div></div>
+          <div class="ev logistics" style="grid-column:2;grid-row:2"><div class="et">10h</div><div class="en"><span class="len">Opening circle</span><span class="lfr">Cercle d'ouverture</span></div></div>
+          <div class="ev workshop" style="grid-column:2;grid-row:3"><div class="et">10h30 – 12h30</div><div class="en"><span class="len">Circlesong practice!</span><span class="lfr">Pratique Circlesong!</span></div></div>
+          <div class="ev free" style="grid-column:2;grid-row:4"><div class="et">12h30 – 16h</div><div class="en"><span class="len">Lunch &amp; free time</span><span class="lfr">Repas du midi et temps libre</span></div></div>
+          <div class="ev workshop" style="grid-column:2;grid-row:5"><div class="et">16h – 19h</div><div class="en"><span class="len">Circlesong practice!</span><span class="lfr">Pratique Circlesong!</span></div></div>
+          <div class="ev free" style="grid-column:2;grid-row:6"><div class="et">19h – 20h30</div><div class="en"><span class="len">Dinner</span><span class="lfr">Repas du soir</span></div></div>
+          <div class="ev social" style="grid-column:2;grid-row:7"><div class="et">21h</div><div class="en"><span class="len">Social evening</span><span class="lfr">Soirée sociale</span></div></div>
 
           <!-- MER 11 -->
-          <div class="ev logistics" style="grid-column:4;grid-row:2/4"><div class="en"><span class="len">Embodiment</span><span class="lfr">Mise en corps</span></div></div>
-          <div class="ev jam" style="grid-column:4;grid-row:4/16"><div class="et">9h30 – 12h30</div><div class="en"><span class="len">Teaching content or practice</span><span class="lfr">Contenu pédagogique ou pratique</span></div></div>
-          <div class="ev free" style="grid-column:4;grid-row:16/30"><div class="et">12h30 – 16h</div><div class="en"><span class="len">Lunch &amp; free time</span><span class="lfr">Repas du midi et temps libre</span></div></div>
-          <div class="ev workshop" style="grid-column:4;grid-row:30/42"><div class="et">16h – 19h</div><div class="en"><span class="len">Circlesong practice!</span><span class="lfr">Pratique Circlesong!</span></div></div>
-          <div class="ev free" style="grid-column:4;grid-row:42/48"><div class="et">19h – 20h30</div><div class="en"><span class="len">Dinner</span><span class="lfr">Repas du soir</span></div></div>
-          <div class="ev social" style="grid-column:4;grid-row:50/56"><div class="et">21h</div><div class="en"><span class="len">Co-improv night</span><span class="lfr">Soirée co-impro</span></div></div>
+          <div class="ev logistics" style="grid-column:3;grid-row:2"><div class="et">9h</div><div class="en"><span class="len">Embodiment</span><span class="lfr">Mise en corps</span></div></div>
+          <div class="ev jam" style="grid-column:3;grid-row:3"><div class="et">9h30 – 12h30</div><div class="en"><span class="len">Teaching content or practice</span><span class="lfr">Contenu pédagogique ou pratique</span></div></div>
+          <div class="ev free" style="grid-column:3;grid-row:4"><div class="et">12h30 – 16h</div><div class="en"><span class="len">Lunch &amp; free time</span><span class="lfr">Repas du midi et temps libre</span></div></div>
+          <div class="ev workshop" style="grid-column:3;grid-row:5"><div class="et">16h – 19h</div><div class="en"><span class="len">Circlesong practice!</span><span class="lfr">Pratique Circlesong!</span></div></div>
+          <div class="ev free" style="grid-column:3;grid-row:6"><div class="et">19h – 20h30</div><div class="en"><span class="len">Dinner</span><span class="lfr">Repas du soir</span></div></div>
+          <div class="ev social" style="grid-column:3;grid-row:7"><div class="et">21h</div><div class="en"><span class="len">Co-improv night</span><span class="lfr">Soirée co-impro</span></div></div>
 
           <!-- JEU 12 -->
-          <div class="ev logistics" style="grid-column:5;grid-row:2/4"><div class="en"><span class="len">Embodiment</span><span class="lfr">Mise en corps</span></div></div>
-          <div class="ev workshop" style="grid-column:5;grid-row:4/16"><div class="et">9h30 – 12h30</div><div class="en"><span class="len">Practice, contact improv intro &amp; jam</span><span class="lfr">Pratique, intro contact impro et jam</span></div></div>
-          <div class="ev free" style="grid-column:5;grid-row:16/30"><div class="et">12h30 – 16h</div><div class="en"><span class="len">Lunch &amp; free time</span><span class="lfr">Repas du midi et temps libre</span></div></div>
-          <div class="ev workshop" style="grid-column:5;grid-row:30/42"><div class="et">16h – 19h</div><div class="en"><span class="len">Circlesong practice!</span><span class="lfr">Pratique Circlesong!</span></div></div>
-          <div class="ev free" style="grid-column:5;grid-row:42/48"><div class="et">19h – 20h30</div><div class="en"><span class="len">Dinner</span><span class="lfr">Repas du soir</span></div></div>
-          <div class="ev social" style="grid-column:5;grid-row:50/56"><div class="et">21h</div><div class="en"><span class="len">Concert night</span><span class="lfr">Soirée concert</span></div></div>
+          <div class="ev logistics" style="grid-column:4;grid-row:2"><div class="et">9h</div><div class="en"><span class="len">Embodiment</span><span class="lfr">Mise en corps</span></div></div>
+          <div class="ev workshop" style="grid-column:4;grid-row:3"><div class="et">9h30 – 12h30</div><div class="en"><span class="len">Practice, contact improv intro &amp; jam</span><span class="lfr">Pratique, intro contact impro et jam</span></div></div>
+          <div class="ev free" style="grid-column:4;grid-row:4"><div class="et">12h30 – 16h</div><div class="en"><span class="len">Lunch &amp; free time</span><span class="lfr">Repas du midi et temps libre</span></div></div>
+          <div class="ev workshop" style="grid-column:4;grid-row:5"><div class="et">16h – 19h</div><div class="en"><span class="len">Circlesong practice!</span><span class="lfr">Pratique Circlesong!</span></div></div>
+          <div class="ev free" style="grid-column:4;grid-row:6"><div class="et">19h – 20h30</div><div class="en"><span class="len">Dinner</span><span class="lfr">Repas du soir</span></div></div>
+          <div class="ev social" style="grid-column:4;grid-row:7"><div class="et">21h</div><div class="en"><span class="len">Concert night</span><span class="lfr">Soirée concert</span></div></div>
 
           <!-- VEN 13 -->
-          <div class="ev logistics" style="grid-column:6;grid-row:2/4"><div class="en"><span class="len">Embodiment</span><span class="lfr">Mise en corps</span></div></div>
-          <div class="ev jam" style="grid-column:6;grid-row:4/16"><div class="et">9h30 – 12h30</div><div class="en"><span class="len">Teaching content or practice</span><span class="lfr">Contenu pédagogique ou pratique</span></div></div>
-          <div class="ev free" style="grid-column:6;grid-row:16/30"><div class="et">12h30 – 16h</div><div class="en"><span class="len">Lunch &amp; free time</span><span class="lfr">Repas du midi et temps libre</span></div></div>
-          <div class="ev workshop" style="grid-column:6;grid-row:30/42"><div class="et">16h – 19h</div><div class="en"><span class="len">Circlesong practice!</span><span class="lfr">Pratique Circlesong!</span></div></div>
-          <div class="ev free" style="grid-column:6;grid-row:42/48"><div class="et">19h – 20h30</div><div class="en"><span class="len">Dinner</span><span class="lfr">Repas du soir</span></div></div>
-          <div class="ev social" style="grid-column:6;grid-row:50/56"><div class="et">21h</div><div class="en"><span class="len">Dance &amp; contact improv</span><span class="lfr">Danse et contact impro</span></div></div>
+          <div class="ev logistics" style="grid-column:5;grid-row:2"><div class="et">9h</div><div class="en"><span class="len">Embodiment</span><span class="lfr">Mise en corps</span></div></div>
+          <div class="ev jam" style="grid-column:5;grid-row:3"><div class="et">9h30 – 12h30</div><div class="en"><span class="len">Teaching content or practice</span><span class="lfr">Contenu pédagogique ou pratique</span></div></div>
+          <div class="ev free" style="grid-column:5;grid-row:4"><div class="et">12h30 – 16h</div><div class="en"><span class="len">Lunch &amp; free time</span><span class="lfr">Repas du midi et temps libre</span></div></div>
+          <div class="ev workshop" style="grid-column:5;grid-row:5"><div class="et">16h – 19h</div><div class="en"><span class="len">Circlesong practice!</span><span class="lfr">Pratique Circlesong!</span></div></div>
+          <div class="ev free" style="grid-column:5;grid-row:6"><div class="et">19h – 20h30</div><div class="en"><span class="len">Dinner</span><span class="lfr">Repas du soir</span></div></div>
+          <div class="ev social" style="grid-column:5;grid-row:7"><div class="et">21h</div><div class="en"><span class="len">Dance &amp; contact improv</span><span class="lfr">Danse et contact impro</span></div></div>
 
           <!-- SAM 14 -->
-          <div class="ev logistics" style="grid-column:7;grid-row:2/4"><div class="en"><span class="len">Embodiment</span><span class="lfr">Mise en corps</span></div></div>
-          <div class="ev jam" style="grid-column:7;grid-row:4/16"><div class="et">9h30 – 12h30</div><div class="en"><span class="len">Teaching content or practice</span><span class="lfr">Contenu pédagogique ou pratique</span></div></div>
-          <div class="ev free" style="grid-column:7;grid-row:16/30"><div class="et">12h30 – 16h</div><div class="en"><span class="len">Lunch &amp; free time</span><span class="lfr">Repas du midi et temps libre</span></div></div>
-          <div class="ev logistics" style="grid-column:7;grid-row:30/42"><div class="et">16h – 19h</div><div class="en"><span class="len">Closing circle</span><span class="lfr">Cercle de clôture</span></div></div>
-          <div class="ev free" style="grid-column:7;grid-row:42/48"><div class="et">19h – 20h30</div><div class="en"><span class="len">Dinner</span><span class="lfr">Repas du soir</span></div></div>
-          <div class="ev social" style="grid-column:7;grid-row:50/56"><div class="et">21h</div><div class="en"><span class="len">Free evening / jam</span><span class="lfr">Soirée libre / jam</span></div></div>
+          <div class="ev logistics" style="grid-column:6;grid-row:2"><div class="et">9h</div><div class="en"><span class="len">Embodiment</span><span class="lfr">Mise en corps</span></div></div>
+          <div class="ev jam" style="grid-column:6;grid-row:3"><div class="et">9h30 – 12h30</div><div class="en"><span class="len">Teaching content or practice</span><span class="lfr">Contenu pédagogique ou pratique</span></div></div>
+          <div class="ev free" style="grid-column:6;grid-row:4"><div class="et">12h30 – 16h</div><div class="en"><span class="len">Lunch &amp; free time</span><span class="lfr">Repas du midi et temps libre</span></div></div>
+          <div class="ev logistics" style="grid-column:6;grid-row:5"><div class="et">16h – 19h</div><div class="en"><span class="len">Closing circle</span><span class="lfr">Cercle de clôture</span></div></div>
+          <div class="ev free" style="grid-column:6;grid-row:6"><div class="et">19h – 20h30</div><div class="en"><span class="len">Dinner</span><span class="lfr">Repas du soir</span></div></div>
+          <div class="ev social" style="grid-column:6;grid-row:7"><div class="et">21h</div><div class="en"><span class="len">Free evening / jam</span><span class="lfr">Soirée libre / jam</span></div></div>
 
           <!-- DIM 15 -->
-          <div class="ev logistics" style="grid-column:8;grid-row:2/10"><div class="et">Matinée</div><div class="en"><span class="len">Departures</span><span class="lfr">Départs</span></div></div>
+          <div class="ev logistics" style="grid-column:7;grid-row:2/4"><div class="et">Matinée</div><div class="en"><span class="len">Departures</span><span class="lfr">Départs</span></div></div>
 
         </div>
         </div><!-- /sched-wrap -->
@@ -1158,7 +1223,8 @@
 
     <div lang-content="fr">
       <h2>Le Moulin<br/><em>de Dun.</em></h2>
-      <p>Un éco-lieu au cœur du village de Dun, en Ariège, dans la vallée du Douctouyre. Salles de pratique, grand jardin au bord de la rivière, piscine couverte : de quoi chanter, se reposer et se baigner sans quitter le site.</p>
+      <p>Un éco-lieu au cœur du village de Dun, en Ariège, dans la vallée du Douctouyre. À 14 km de Mirepoix, 26 km de Foix.</p>
+      <p>2 salles de pratique, grand jardin au bord de la rivière, piscine couverte : de quoi chanter, se reposer et se baigner sans quitter le site.</p>
       <p style="margin-top:1rem;"><a href="lieu.html" style="color:var(--gold); text-decoration:underline; text-underline-offset:3px;">Toutes les infos sur le lieu →</a></p>
     </div>
 
@@ -1174,29 +1240,6 @@
       <span lang-inline="en">Rideshare details will be sent out in your welcome email.</span>
       <span lang-inline="fr">Les infos de covoiturage seront envoyées aux personnes inscrites.</span>
     </p>
-  </section>
-
-  <!-- ─────────────── COST ─────────────── -->
-  <span id="pricing"></span>
-  <section>
-    <div class="section-label">
-      <span lang-inline="en">Pricing</span>
-      <span lang-inline="fr">Tarifs</span>
-    </div>
-
-    <div lang-content="en">
-      <h2>Cost<br/><em>to attend.</em></h2>
-      <p>We offer a sliding scale and early-bird options to make this gathering both accessible and financially sustainable. We trust you to choose the price that fits your means. If you can commit early, it makes a real difference for us as organizers. The costs of this event are allocated to paying facilitators, the venue and your organizers, as well as planting seeds for future events.</p>
-    </div>
-
-    <div lang-content="fr">
-      <h2>Participation<br/><em>aux frais.</em></h2>
-      <p>Les tarifs seront annoncés à l'ouverture des inscriptions, avec un tarif réduit pour les personnes qui s'inscrivent tôt. S'engager tôt nous aide beaucoup à organiser la semaine. Les recettes servent à rémunérer les facilitateur·ices, à couvrir la location du lieu et l'organisation.</p>
-    </div>
-
-    <div style="margin-top:1.5rem;">
-      <p><span lang-inline="en">Contact us to learn more: bijj.inspire@gmail.com. Nobody will be turned away for lack of funds: if the financial side is an issue, write to us.</span><span lang-inline="fr">Personne ne sera refusé·e faute de moyens : si l'aspect financier pose problème, écrivez-nous à bijj.inspire@gmail.com.</span></p>
-    </div>
   </section>
 
   <!-- ─────────────── INTEREST FORM ─────────────── -->
@@ -1216,7 +1259,7 @@
 
         <div lang-content="fr">
           <h2>Inscriptions<br/><em>bientôt ouvertes.</em></h2>
-          <p>Laissez votre nom et votre courriel pour être prévenu·e dès l'ouverture des inscriptions.</p>
+          <p>Places limitées : un petit groupe de 30 personnes maximum. Laissez votre nom et votre courriel pour être prévenu·e dès l'ouverture des inscriptions.</p>
         </div>
 
         <form id="interest-form" action="https://formspree.io/f/FORMSPREE_ID" method="POST">
@@ -1264,7 +1307,7 @@
         </div>
         <div lang-content="fr">
           <h2>Les inscriptions<br/><em>sont ouvertes.</em></h2>
-          <p>Réservez votre place à Circlesong Camp, du 9 au 15 août 2027 à Dun, en Ariège.</p>
+          <p>Réservez votre place à Circlesong Camp, du 9 au 15 août 2027 à Dun, en Ariège. Places limitées : 30 personnes maximum.</p>
         </div>
         <a id="register-link" href="#" target="_blank" rel="noopener" class="submit-btn" style="display:inline-block; text-decoration:none; margin-top:1.5rem; text-align:center;">
           <span lang-inline="en">Register now →</span>
